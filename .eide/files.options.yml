@@ -17,5 +17,5 @@ version: "2.1"
 options:
     nor_sdram_zf_dtcm:
         files:
-            "code/mine_*.c": -O2
+            "project/code/mine_*.c": -O2
         virtualPathFiles: {}

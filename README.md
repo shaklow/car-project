@@ -4,7 +4,7 @@
 
 - 已构建的 HEX 在 `project/build/model_bench/rt1064.hex`，调试符号在同目录的 `rt1064.axf`。这是工程现有 FlexSPI NOR 布局，烧录地址由 HEX 记录给出。
 - 从源码构建时，在 VS Code EIDE 打开 `rt1064.code-workspace`，选择 `nor_sdram_zf_dtcm`。Keil 工程在 `project/mdk/rt1064.uvprojx`，IAR 工程在 `project/iar/rt1064.eww`。已生成的固件使用 Arm Compiler 6 和硬件浮点，`mine_bench.c` 与 `mine_planner.c` 以 `-O2` 编译。跨工具链比较耗时时请记录优化等级。
-- VS Code EIDE 工程已切换为 Arm Toolchain for Embedded（ATfE 23.1.0，clang/lld + picolibc），工具链目录由 `rt1064.code-workspace` 中的 `EIDE.ARM.LLVM.InstallDirectory` 指定，链接脚本为 `project/atfe/rt1064_flexspi_nor.ld`，构建产物为 `rt1064.elf` 与 `rt1064.hex`。Keil 工程仍使用 AC6；`project/build/model_bench` 下的预构建产物仍为 AC6 生成。
+- VS Code EIDE 工程已切换为 Arm Toolchain for Embedded（ATfE 23.1.0，clang/lld + picolibc），工具链目录由 `rt1064.code-workspace` 中的 `EIDE.ARM.LLVM.InstallDirectory` 指定，链接脚本为 `atfe/rt1064_flexspi_nor.ld`，构建产物为 `rt1064.elf` 与 `rt1064.hex`。Keil 工程仍使用 AC6；`project/build/model_bench` 下的预构建产物仍为 AC6 生成。
 - 调试串口使用 UART1，TX 为 **B12**，RX 为 **B13**。USB 转串口与板子共地，终端设为 **115200、8N1、无流控**。复位后自动跑一轮，发送字符 `b` 可复测。固件只初始化芯片、时钟和调试串口。
 - 在构建宏中设 `MINE_MODEL_BENCH=0` 可关闭上电基准。
 

@@ -1,3 +1,18 @@
 # Local OS files
 .DS_Store
 Thumbs.db
+
+# user-specific EIDE / editor files
+/.settings
+/.eide.usr.ctx.json
+/.eide/log
+
+# project out
+/build
+/bin
+/obj
+/out
+
+# eide template
+*.ept
+*.eide-template
