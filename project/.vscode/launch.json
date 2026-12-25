@@ -1,0 +1,24 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "RT1064 (DAPLink / pyOCD)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "pyocd",
+            "targetId": "mimxrt1064",
+            "serverpath": "${env:HOME}/.local/bin/pyocd",
+            "gdbPath": "/usr/bin/arm-none-eabi-gdb",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/nor_sdram_zf_dtcm/rt1064.elf",
+            "loadFiles": [
+                "${workspaceFolder}/build/nor_sdram_zf_dtcm/rt1064.hex"
+            ],
+            "serverArgs": [
+                "--config",
+                "${workspaceFolder}/.eide/nor_sdram_zf_dtcm.pyocd.yaml"
+            ],
+            "runToEntryPoint": "main"
+        }
+    ]
+}

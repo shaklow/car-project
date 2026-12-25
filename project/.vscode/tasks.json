@@ -1,0 +1,87 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "${extensionInstallFolder:cl.eide}/res/tools/linux/arm64/unify_builder/unify_builder.dll",
+                "-p",
+                "${workspaceFolder}/build/nor_sdram_zf_dtcm/builder.params"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "DOTNET_ROLL_FORWARD": "Major"
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "flash",
+            "type": "shell",
+            "command": "${command:eide.project.uploadToDevice}",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "build and flash",
+            "type": "shell",
+            "command": "${command:eide.project.buildAndFlash}",
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "rebuild",
+            "type": "process",
+            "command": "dotnet",
+            "args": [
+                "${extensionInstallFolder:cl.eide}/res/tools/linux/arm64/unify_builder/unify_builder.dll",
+                "-p",
+                "${workspaceFolder}/build/nor_sdram_zf_dtcm/builder.params",
+                "--rebuild"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "DOTNET_ROLL_FORWARD": "Major"
+                }
+            },
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "clean",
+            "type": "process",
+            "command": "rm",
+            "group": "build",
+            "problemMatcher": [],
+            "args": [
+                "-rf",
+                "--",
+                "build/nor_sdram_zf_dtcm/.obj",
+                "build/nor_sdram_zf_dtcm/compile_commands.json",
+                "build/nor_sdram_zf_dtcm/compiler.log",
+                "build/nor_sdram_zf_dtcm/ref.json",
+                "build/nor_sdram_zf_dtcm/rt1064.elf",
+                "build/nor_sdram_zf_dtcm/rt1064.hex",
+                "build/nor_sdram_zf_dtcm/rt1064.htm",
+                "build/nor_sdram_zf_dtcm/rt1064.lnp",
+                "build/nor_sdram_zf_dtcm/rt1064.map",
+                "build/nor_sdram_zf_dtcm/rt1064.map.old",
+                "build/nor_sdram_zf_dtcm/rt1064.map.view",
+                "build/nor_sdram_zf_dtcm/rt1064.objlist",
+                "build/nor_sdram_zf_dtcm/statistic.json",
+                "build/nor_sdram_zf_dtcm/unify_builder.log"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            }
+        }
+    ]
+}
