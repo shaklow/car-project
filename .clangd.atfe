@@ -1,0 +1,11 @@
+CompileFlags:
+  Add:
+    - -isystem/opt/atfe/lib/clang-runtimes/arm-none-eabi/include
+    - -Wno-invalid-source-encoding
+  Remove:
+    - -Wall
+    - -Wextra
+  CompilationDatabase: ./build/nor_sdram_zf_dtcm
+  Compiler: /usr/bin/clang
+Diagnostics:
+  UnusedIncludes: None

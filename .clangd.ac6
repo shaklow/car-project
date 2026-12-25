@@ -1,0 +1,9 @@
+CompileFlags:
+  Add:
+    - -isystem/opt/arm-compiler-for-embedded/include
+    - -D__ARM_PROMISE=__builtin_assume
+  Remove: []
+  CompilationDatabase: ./build/nor_sdram_zf_dtcm
+  Compiler: /usr/bin/armclang
+Diagnostics:
+  UnusedIncludes: None
